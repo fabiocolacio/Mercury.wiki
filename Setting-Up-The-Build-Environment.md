@@ -14,7 +14,7 @@ Then update your current shell with this configuration:
 $ source ~/.bash_profile
 ```
 
-You can get clone Mercury into your workspace, and then navigate there by running:
+You can clone Mercury into your workspace, and then navigate there by running:
 
 ```
 $ go get github.com/fabiocolacio/mercury
