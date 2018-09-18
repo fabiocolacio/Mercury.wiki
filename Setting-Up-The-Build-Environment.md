@@ -18,5 +18,5 @@ You can get clone Mercury into your workspace, and then navigate there by runnin
 
 ```
 $ go get github.com/fabiocolacio/mercury
-$ cd $GOPATH/github.com/fabiocolacio/mercury
+$ cd $GOPATH/src/github.com/fabiocolacio/mercury
 ```
