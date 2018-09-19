@@ -4,11 +4,42 @@ Most operating systems provide tools to manage, launch, and kill daemon programs
 
 Although you can run mercury-server independently from these tools, they make managing your server more convenient for you.
 
-# Using Mercury Server With launchd
+# Using Mercury Server With systemd (All Major Modern Linux Distros)
 
-All you have to do to interface Mercury Server with launchd is to create a plist file in ``/Library/LaunchDaemons`` describing how and when launchd should run the server.
+To create a systemd service, you need to create a config file in ``/lib/systemd/system/``. The following is my working example ``/lib/systemd/system/mercury-server.service``:
 
-Here is my ``/Library/LaunchDaemons/xyz.fabiocolacio.mercury-server.plist`` file:
+```
+[Unit]
+Description=Mercury Chat Server
+
+[Service]
+ExecStart=/usr/local/bin/mercury-server /usr/local/share/xyz.fabiocolacio.mercury/config.toml
+Type=simple
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+```
+
+``Restart=always`` ensures that the service will restart if its process ends unexpectedly. The service will start when your machine starts.
+
+You can manually start the service with:
+
+```
+sudo systemctl start mercury-server
+```
+
+You can stop the service with:
+
+```
+sudo systemctl stop mercury-server
+```
+
+For more information about using systemd services, see [the man page](https://www.freedesktop.org/software/systemd/man/systemd.service.html).
+
+# Using Mercury Server With launchd (Mac OS)
+
+All you have to do to interface Mercury Server with launchd is to create a plist file in ``/Library/LaunchDaemons`` describing how and when launchd should run the server. Here is my ``/Library/LaunchDaemons/xyz.fabiocolacio.mercury-server.plist`` file:
 
 ```plist
 <?xml version="1.0" encoding="UTF-8"?>
@@ -29,8 +60,6 @@ Here is my ``/Library/LaunchDaemons/xyz.fabiocolacio.mercury-server.plist`` file
 	</dict>
 </plist>
 ```
-
-Make sure that the ``program`` value points to the correct location of your ``mercury-server`` binary.
 
 The ``KeepAlive`` key specifies that the program should be run as soon as the service is loaded, and that is should be restarted if the process ever dies. The service will start whenever your computer turns on.
 
