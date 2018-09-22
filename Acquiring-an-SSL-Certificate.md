@@ -34,11 +34,13 @@ $ sudo apt-get update
 $ sudo apt-get install certbot 
 ```
 
-Then deploy the certificate:
+Then get the certificate:
 
 ```
 $ sudo certbot certonly -d exampledomain.com -d www.exampledomain.com
 ```
+
+Now, in your ``config.toml`` for ``mercury-server``, set ``ConfigFile`` to the location of your new ``fullchain.pem`` file, and ``KeyFile`` to the location of your ``privkey.pem`` file.
 
 Specify the domains pointing to your server (if any) with the ``-d`` flag as shown above.
 
