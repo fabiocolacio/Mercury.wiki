@@ -8,14 +8,14 @@ Alternatively, you can create a self-signed certificate and key using the ``open
 
 To create a 2048-bit RSA key, named ``server.key``, simply issue the command:
 
-```
-$ openssl genrsa -out server.key 2048
+```sh
+openssl genrsa -out server.key 2048
 ```
 
 In order to create the self-signed certificate associated with that key (valid for 1 year), issue the following command:
 
-```
-$ openssl req -new -x509 -sha256 -key server.key -out server.crt -days 365
+```sh
+openssl req -new -x509 -sha256 -key server.key -out server.crt -days 365
 ```
 
 You will now have a key ``server.key`` and a certificate ``server.crt`` in your current working directory.
@@ -26,18 +26,18 @@ The easiest way to deploy a free Let's Encrypt certificate is with the Certbot A
 
 If your server runs Ubuntu 16.04, install certbot with:
 
-```
-$ sudo apt-get update
-$ sudo apt-get install software-properties-common
-$ sudo add-apt-repository ppa:certbot/certbot
-$ sudo apt-get update
-$ sudo apt-get install certbot 
+```sh
+sudo apt-get update
+sudo apt-get install software-properties-common
+sudo add-apt-repository ppa:certbot/certbot
+sudo apt-get update
+sudo apt-get install certbot 
 ```
 
 Then get the certificate:
 
-```
-$ sudo certbot certonly -d exampledomain.com -d www.exampledomain.com
+```sh
+sudo certbot certonly -d exampledomain.com -d www.exampledomain.com
 ```
 
 Now, in your ``config.toml`` for ``mercury-server``, set ``ConfigFile`` to the location of your new ``fullchain.pem`` file, and ``KeyFile`` to the location of your ``privkey.pem`` file.
